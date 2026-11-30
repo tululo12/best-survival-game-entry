@@ -1,8 +1,8 @@
 # EMBER ISLE — Survive 7 Days
 
 [![make.fun · best-survival-game-20261130-2200](https://make.fun/badge/best-survival-game-20261130-2200.svg)](https://make.fun/bounty/best-survival-game-20261130-2200?utm_source=github&utm_medium=readme&utm_campaign=best-survival-game-20261130-2200)
-[![rank](https://make.fun/tululo12/best-survival-game-entry/rank.svg)](https://make.fun/bounty/best-survival-game-20261130-2200)
-[![reward](https://make.fun/tululo12/best-survival-game-entry/reward.svg)](https://make.fun/bounty/best-survival-game-20261130-2200)
+[![rank](https://make.fun/badge/best-survival-game-20261130-2200/tululo12/best-survival-game-entry/rank.svg)](https://make.fun/bounty/best-survival-game-20261130-2200/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-survival-game-20261130-2200)
+[![reward](https://make.fun/badge/best-survival-game-20261130-2200/tululo12/best-survival-game-entry/reward.svg)](https://make.fun/bounty/best-survival-game-20261130-2200?utm_source=github&utm_medium=readme&utm_campaign=best-survival-game-20261130-2200)
 
 Survive 7 days on a small island. Gather wood, stone, berries and water, craft a campfire, spear, shelter and fence, keep the fire alive, and outlast the wolf pack that hunts at night. Day and night are real: the temperature drops after dark, hunger and thirst drain, and dawn on Day 7 is the win.
 
