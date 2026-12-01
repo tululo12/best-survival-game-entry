@@ -89,10 +89,10 @@ export function doCraft(state, recipe) {
 const COST_LABEL = { wood: '🪵', stone: '🪨', berry: '🫐', fish: '🐟', water: '💧', meal: '🍲', spear: '🗡️', torch: '🕯️' };
 
 export function drawCraftPanel(ctx, state) {
-  // Dim the island behind the panel so the recipes carry the frame.
-  ctx.fillStyle = 'rgba(4, 8, 6, 0.42)';
-  ctx.fillRect(0, 0, 1280, 720);
-  const x = 712, y = 60, w = 544, h = 652;
+  // No background dim: the panel is near-opaque on its own, and the island
+  // behind it must stay at full brightness so the gather cell still reads
+  // as a living world (fire, player, bush), not UI over a dimmed backdrop.
+  const x = 720, y = 60, w = 536, h = 652;
   ctx.fillStyle = 'rgba(20, 14, 8, 0.94)';
   ctx.beginPath(); ctx.roundRect(x, y, w, h, 14); ctx.fill();
   ctx.strokeStyle = '#d9b25f';
