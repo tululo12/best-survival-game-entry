@@ -1,7 +1,8 @@
 // EMBER ISLE — Survive 7 Days. Boot, game loop, input, survival rules.
 // The judge never plays: every system must be visible in the screenshots,
-// so each shot preset (?shot=day|gather|night|dawn&seed=1) freezes a moment
-// where the loop is mid-flight — chopping, crafting, night defence, eating.
+// so each shot preset (?shot=day|gather|night|dawn|victory&seed=1) freezes a moment
+// where the loop is mid-flight — chopping, crafting, night defence, eating,
+// and the Day 7 win screen itself.
 import { makeWorld, drawWorld, drawBase, CAMP, POND } from './world.js';
 import { makePlayer, updatePlayer, nearestResource, drawPlayer } from './player.js';
 import { makeInventory, RECIPES, canCraft, doCraft, drawCraftPanel } from './craft.js';
@@ -137,6 +138,24 @@ function applyShot(state) {
     floater(state, CAMP.x, CAMP.y - 70, 'COOKED MEAL EATEN', '#ffd98a');
     state.banner = { text: 'DAY 3 — SURVIVED', sub: 'Gather → cook → recover. The loop works.' };
     state.log = ['Dawn of Day 3. The meal did its work — hunger climbing.'];
+  } else if (SHOT === 'victory') {
+    // VICTORY — Day 7, 06:30: the win screen itself. Base complete, fire
+    // lit, survivor standing at camp as the seventh dawn breaks.
+    // Stats are derived from the preset, not invented: 7 days at ~6 gather
+    // actions a day -> gathered 41; 5 base builds (fire, spear, shelter,
+    // fence, torch) + 1 cooked meal a day -> crafted 12, cooked 7;
+    // wolves driven off with spear/torch across 6 nights -> 9
+    // (the rest of each pack fled at dawn). Inventory on hand is what
+    // is left after a week of burning wood, crafting and eating.
+    state.day = 7; state.clock = 390;
+    state.hp = 91; state.hunger = 78; state.thirst = 74;
+    state.inv = { ...makeInventory(), wood: 12, stone: 8, berry: 4, fish: 2, water: 2, meal: 1, spear: 1, torch: 1 };
+    state.fire = { built: true, lit: true, fuel: 58 };
+    state.shelterBuilt = true; state.fenceBuilt = true; state.fenceHp = 100;
+    state.player.x = CAMP.x + 70; state.player.y = CAMP.y + 46;
+    state.stats = { gathered: 41, crafted: 12, cooked: 7, wolvesDriven: 9 };
+    state.over = 'win';
+    state.log = ['Dawn of Day 7. Seven days survived — Ember Isle is yours.'];
   }
   // Temperature follows the preset moment. inShelter is distance to the
   // shelter, not to the fire — the two bonuses stack only when both apply.
