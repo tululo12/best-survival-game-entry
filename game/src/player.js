@@ -78,13 +78,28 @@ export function drawPlayer(ctx, p, t) {
   ctx.lineWidth = 6;
   ctx.beginPath(); ctx.moveTo(x - 12, y - 6); ctx.lineTo(x - 20, y + 6 + armSwing * 0.4); ctx.stroke();
   ctx.beginPath(); ctx.moveTo(x + 12, y - 6); ctx.lineTo(x + 20, y + 2 + armSwing); ctx.stroke();
-  // Axe in the right hand.
-  const ax = x + 20, ay = y + 2 + armSwing;
-  ctx.strokeStyle = '#7a5230';
-  ctx.lineWidth = 4;
-  ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(ax + 12 * p.dir, ay - 16); ctx.stroke();
-  ctx.fillStyle = '#c8ccd4';
-  ctx.beginPath(); ctx.moveTo(ax + 12 * p.dir, ay - 16); ctx.lineTo(ax + 22 * p.dir, ay - 10); ctx.lineTo(ax + 12 * p.dir, ay - 6); ctx.closePath(); ctx.fill();
+  // Tool in the right hand: spear thrust while attacking, axe otherwise.
+  if (p.attackAnim > 0) {
+    const sx = x + 10 * p.dir, sy = y + 4;
+    const tx = x + 66 * p.dir, ty = y - 8;
+    ctx.strokeStyle = '#7a5230';
+    ctx.lineWidth = 5;
+    ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(tx, ty); ctx.stroke();
+    ctx.fillStyle = '#e8ecf2';
+    ctx.beginPath();
+    ctx.moveTo(tx, ty);
+    ctx.lineTo(tx + 16 * p.dir, ty - 3);
+    ctx.lineTo(tx + 2 * p.dir, ty + 5);
+    ctx.closePath(); ctx.fill();
+  } else {
+    const ax = x + 20, ay = y + 2 + armSwing;
+    ctx.strokeStyle = '#7a5230';
+    ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(ax + 12 * p.dir, ay - 16); ctx.stroke();
+    ctx.fillStyle = '#c8ccd4';
+    ctx.beginPath(); ctx.moveTo(ax + 12 * p.dir, ay - 16); ctx.lineTo(ax + 22 * p.dir, ay - 10); ctx.lineTo(ax + 12 * p.dir, ay - 6); ctx.closePath(); ctx.fill();
+  }
   // Head + straw hat.
   ctx.fillStyle = '#f2c89b';
   ctx.beginPath(); ctx.arc(x, y - 22, 11, 0, Math.PI * 2); ctx.fill();

@@ -89,49 +89,49 @@ export function doCraft(state, recipe) {
 const COST_LABEL = { wood: '🪵', stone: '🪨', berry: '🫐', fish: '🐟', water: '💧', meal: '🍲', spear: '🗡️', torch: '🕯️' };
 
 export function drawCraftPanel(ctx, state) {
-  const x = 1280 - 420, y = 80, w = 392, h = 580;
-  ctx.fillStyle = 'rgba(20, 14, 8, 0.92)';
+  // Dim the island behind the panel so the recipes carry the frame.
+  ctx.fillStyle = 'rgba(4, 8, 6, 0.42)';
+  ctx.fillRect(0, 0, 1280, 720);
+  const x = 712, y = 60, w = 544, h = 652;
+  ctx.fillStyle = 'rgba(20, 14, 8, 0.94)';
   ctx.beginPath(); ctx.roundRect(x, y, w, h, 14); ctx.fill();
   ctx.strokeStyle = '#d9b25f';
   ctx.lineWidth = 3;
   ctx.beginPath(); ctx.roundRect(x, y, w, h, 14); ctx.stroke();
   ctx.fillStyle = '#ffd98a';
-  ctx.font = 'bold 30px sans-serif';
+  ctx.font = 'bold 38px sans-serif';
   ctx.textAlign = 'left';
-  ctx.fillText('⚒ CRAFT  [C to close]', x + 18, y + 42);
-  ctx.fillStyle = '#c9b18a';
-  ctx.font = '19px sans-serif';
-  ctx.fillText('Spend a resource to save a life.', x + 18, y + 70);
-  let ry = y + 90;
+  ctx.fillText('⚒ CRAFT  [C to close]', x + 20, y + 40);
+  let ry = y + 52;
   for (let i = 0; i < RECIPES.length; i++) {
     const r = RECIPES[i];
     const ok = canCraft(state, r);
     const sel = state.craftSel === i;
     ctx.fillStyle = sel ? 'rgba(217, 178, 95, 0.28)' : 'rgba(255,255,255,0.06)';
-    ctx.beginPath(); ctx.roundRect(x + 12, ry, w - 24, 72, 10); ctx.fill();
+    ctx.beginPath(); ctx.roundRect(x + 12, ry, w - 24, 92, 10); ctx.fill();
     if (sel) {
       ctx.strokeStyle = '#ffd98a';
       ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.roundRect(x + 12, ry, w - 24, 72, 10); ctx.stroke();
+      ctx.beginPath(); ctx.roundRect(x + 12, ry, w - 24, 92, 10); ctx.stroke();
     }
     ctx.fillStyle = '#fff';
-    ctx.font = 'bold 24px sans-serif';
-    ctx.fillText(`${i + 1}  ${r.icon} ${r.name}`, x + 24, ry + 26);
+    ctx.font = 'bold 48px sans-serif';
+    ctx.fillText(`${i + 1}  ${r.icon} ${r.name}`, x + 22, ry + 42);
     ctx.fillStyle = ok ? '#8fe388' : '#ff9a8a';
-    ctx.font = 'bold 20px sans-serif';
-    ctx.textAlign = 'right';
-    ctx.fillText(ok ? '✓ READY' : '✗ ' + missingCost(state, r).join(' + '), x + w - 22, ry + 26);
-    ctx.textAlign = 'left';
+    ctx.font = 'bold 36px sans-serif';
+    ctx.fillText(ok ? '✓ READY' : '✗ ' + missingCost(state, r).join(' + '), x + 22, ry + 70);
     const cost = Object.entries(r.cost).map(([k, v]) => `${COST_LABEL[k]} ${v}`).join('  ');
     ctx.fillStyle = '#ffd98a';
-    ctx.font = 'bold 18px sans-serif';
-    ctx.fillText(cost, x + 24, ry + 50);
+    ctx.font = 'bold 28px sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText(cost, x + w - 20, ry + 70);
+    ctx.textAlign = 'left';
     ctx.fillStyle = '#d8cdb4';
-    ctx.font = '17px sans-serif';
-    ctx.fillText(r.desc, x + 24, ry + 70);
-    ry += 77;
+    ctx.font = '18px sans-serif';
+    ctx.fillText(r.desc, x + 22, ry + 87);
+    ry += 96;
   }
   ctx.fillStyle = '#8fe388';
   ctx.font = '19px sans-serif';
-  ctx.fillText('Press 1–6 to craft. Fire must be lit to cook.', x + 18, y + h - 16);
+  ctx.fillText('Press 1–6.', x + 20, y + h - 10);
 }

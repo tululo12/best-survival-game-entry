@@ -98,7 +98,7 @@ function applyShot(state) {
     state.fire = { built: true, lit: true, fuel: 74 };
     let best = null;
     for (const b of w.bushes) {
-      const d = Math.hypot(b.x - 700, b.y - 480);
+      const d = Math.hypot(b.x - 520, b.y - 240);
       if (!best || d < best.d) best = { b, d };
     }
     state.player.x = best.b.x - 52; state.player.y = best.b.y + 8;
@@ -113,19 +113,22 @@ function applyShot(state) {
     state.inv = { ...makeInventory(), wood: 9, stone: 5, berry: 4, fish: 2, water: 1, spear: 1 };
     state.fire = { built: true, lit: true, fuel: 64 };
     state.shelterBuilt = true; state.fenceBuilt = true; state.fenceHp = 100;
-    state.player.x = CAMP.x + 60; state.player.y = CAMP.y + 40;
+    // Mid-action: the survivor has just thrust the spear and driven one
+    // wolf back through the fence line; the rest of the pack circles in
+    // the firelight, close enough to read as wolves, not dots.
+    state.player.x = CAMP.x + 72; state.player.y = CAMP.y + 52;
+    state.player.dir = 1; state.player.attackAnim = 0.25;
     spawnWolves(state, 3);
-    // Freeze the pack at the firelight's edge (just outside the fence, inside
-    // the fire's light pool) so the threat reads even in the dark.
-    const packAngles = [0.9, 2.6, 4.4];
-    state.wolves.forEach((w, i) => {
-      const a = packAngles[i % packAngles.length];
-      w.x = CAMP.x + Math.cos(a) * 176;
-      w.y = CAMP.y + Math.sin(a) * 176 * 0.72;
-      w.dir = w.x < CAMP.x ? 1 : -1;
-    });
+    const pack = [
+      { x: CAMP.x + 152, y: CAMP.y + 70, dir: 1, state: 'flee' },
+      { x: CAMP.x - 143, y: CAMP.y + 48, dir: 1, state: 'stalk' },
+      { x: CAMP.x - 33, y: CAMP.y - 111, dir: 1, state: 'stalk' },
+    ];
+    state.wolves.forEach((w, i) => { Object.assign(w, pack[i]); w.scale = 1.7; });
+    state.stats.wolvesDriven = 1;
+    state.floaters.push({ x: CAMP.x + 160, y: CAMP.y - 15, text: 'WOLF DRIVEN OFF', color: '#8fe388', life: 1.4, size: 52 });
     state.banner = { text: 'NIGHT 2 — THE PACK COMES', sub: 'Hold the fireline. Spears ready.' };
-    state.log = ['Night 2. Eyes in the dark — the fence holds, for now.'];
+    state.log = ['Night 2. Spear thrust — one wolf driven off. The pack circles on.'];
   } else if (SHOT === 'dawn') {
     // DAWN — Day 3, 06:30: meal eaten, hunger rising, base complete.
     state.day = 3; state.clock = 390;
@@ -218,16 +221,19 @@ function render() {
     ctx.fillStyle = '#a06a35';
     ctx.fillRect(c.x, c.y, 6, 4);
   }
-  ctx.font = 'bold 22px sans-serif';
+  ctx.textAlign = 'left';
+  drawNightOverlay();
+  // Floating gains draw after the night overlay so action feedback
+  // ("WOLF DRIVEN OFF") stays bright outside the firelight pool.
   ctx.textAlign = 'center';
   for (const f of state.floaters) {
+    ctx.font = 'bold ' + (f.size || 22) + 'px sans-serif';
     ctx.globalAlpha = Math.min(1, f.life);
     ctx.fillStyle = f.color;
     ctx.fillText(f.text, f.x, f.y);
   }
   ctx.globalAlpha = 1;
   ctx.textAlign = 'left';
-  drawNightOverlay();
   if (state.craftOpen) drawCraftPanel(ctx, state);
   drawHUD(ctx, state);
   drawBanner(ctx, state);
@@ -240,10 +246,11 @@ function render() {
     ctx.font = 'bold 72px sans-serif';
     ctx.fillText('YOU SURVIVED 7 DAYS', 640, 330);
     ctx.fillStyle = '#fff';
-    ctx.font = 'bold 30px sans-serif';
-    ctx.fillText('Ember Isle is yours. Gathered ' + state.stats.gathered + ' · Crafted ' + state.stats.crafted + ' · Wolves driven off ' + state.stats.wolvesDriven, 640, 390);
+    ctx.font = 'bold 64px sans-serif';
+    ctx.fillText('Gathered ' + state.stats.gathered + ' · Crafted ' + state.stats.crafted, 640, 415);
+    ctx.fillText('Wolves driven off ' + state.stats.wolvesDriven, 640, 480);
     ctx.font = '24px sans-serif';
-    ctx.fillText('Press ENTER to play again', 640, 440);
+    ctx.fillText('Press ENTER to play again', 640, 530);
     ctx.textAlign = 'left';
   } else if (state.over === 'lose') {
     ctx.fillStyle = 'rgba(20, 6, 8, 0.78)';

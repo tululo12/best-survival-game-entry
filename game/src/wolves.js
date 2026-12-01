@@ -91,15 +91,21 @@ export function driveOff(state, x, y, range) {
 
 export function drawWolves(ctx, state, t) {
   for (const w of state.wolves) {
+    // Shot presets may scale a wolf up so the pack reads at a glance;
+    // live play always uses scale 1.
+    const s = w.scale || 1;
     const bob = Math.sin(t * 5 + w.phase) * 2;
-    const x = w.x, y = w.y + bob * 0.4;
+    ctx.save();
+    ctx.translate(w.x, w.y);
+    ctx.scale(s, s);
+    const y = bob * 0.4;
     ctx.fillStyle = 'rgba(0,0,0,0.3)';
-    ctx.beginPath(); ctx.ellipse(x, w.y + 16, 24, 6, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(0, 16, 24, 6, 0, 0, Math.PI * 2); ctx.fill();
     // Body: low, grey, unmistakably not the player.
     ctx.fillStyle = '#5a5f6b';
-    ctx.beginPath(); ctx.ellipse(x, y, 26, 12, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(0, y, 26, 12, 0, 0, Math.PI * 2); ctx.fill();
     // Head + snout + ears.
-    const hx = x + 26 * w.dir;
+    const hx = 26 * w.dir;
     ctx.beginPath(); ctx.arc(hx, y - 6, 10, 0, Math.PI * 2); ctx.fill();
     ctx.beginPath();
     ctx.moveTo(hx + 6 * w.dir, y - 8);
@@ -120,18 +126,19 @@ export function drawWolves(ctx, state, t) {
     ctx.lineWidth = 6;
     ctx.lineCap = 'round';
     ctx.beginPath();
-    ctx.moveTo(x - 24 * w.dir, y - 2);
-    ctx.quadraticCurveTo(x - 34 * w.dir, y - 12, x - 30 * w.dir, y - 20);
+    ctx.moveTo(-24 * w.dir, y - 2);
+    ctx.quadraticCurveTo(-34 * w.dir, y - 12, -30 * w.dir, y - 20);
     ctx.stroke();
     // Legs.
     ctx.strokeStyle = '#4a4f5b';
     ctx.lineWidth = 5;
     const step = Math.sin(t * 9 + w.phase) * 5;
-    ctx.beginPath(); ctx.moveTo(x - 14, y + 8); ctx.lineTo(x - 14 + step, y + 18); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(x + 14, y + 8); ctx.lineTo(x + 14 - step, y + 18); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-14, y + 8); ctx.lineTo(-14 + step, y + 18); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(14, y + 8); ctx.lineTo(14 - step, y + 18); ctx.stroke();
     // Glowing eyes — the first thing you see in the dark.
     ctx.fillStyle = '#ffd23e';
     ctx.beginPath(); ctx.arc(hx + 2 * w.dir, y - 8, 3.2, 0, Math.PI * 2); ctx.fill();
     ctx.beginPath(); ctx.arc(hx + 7 * w.dir, y - 8, 3.2, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
   }
 }
